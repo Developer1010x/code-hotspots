@@ -16,7 +16,9 @@ jobs:
     name: format, lint, test
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # macOS was removed on 23 Dec 2026: GitHub cancelled the job twice because no
+        # hosted macOS runner picked it up. Add macos-latest back when capacity allows.
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
